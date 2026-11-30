@@ -1,0 +1,83 @@
+.container {
+  padding: 50px;
+}
+
+.details-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 50px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #00000015;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.details-card img {
+  width: 40%;
+  min-width: 200px;
+  height: 300px;
+  object-fit: contain;
+}
+
+.information {
+  flex: 1;
+}
+
+.information h1 {
+  color: #0f172a;
+  font-size: 35px;
+}
+
+.category {
+  color: #64748b;
+  font-size: 18px;
+}
+
+.price {
+  color: #2563eb;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.in-stock {
+  color: green;
+  font-weight: bold;
+}
+
+.out-stock {
+  color: red;
+  font-weight: bold;
+}
+
+.discount {
+  color: #ea580c;
+  font-weight: bold;
+}
+
+.back-btn {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+.back-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.not-found {
+  text-align: center;
+  padding: 60px;
+  background-color: white;
+  border-radius: 15px;
+}
+
+.not-found h1 {
+  color: #dc2626;
+}

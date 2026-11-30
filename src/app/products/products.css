@@ -1,0 +1,84 @@
+.container {
+  padding: 40px;
+}
+
+h1 {
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 35px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  position: relative;
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px #00000015;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.product-card h2 {
+  font-size: 21px;
+  color: #0f172a;
+}
+
+.category {
+  color: #64748b;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.in-stock {
+  color: green;
+  font-weight: bold;
+}
+
+.out-stock {
+  color: red;
+  font-weight: bold;
+}
+
+.discount {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #ef4444;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.details-btn {
+  display: block;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.details-btn:hover {
+  background-color: #1d4ed8;
+}

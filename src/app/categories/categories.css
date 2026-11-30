@@ -1,0 +1,66 @@
+.container {
+  padding: 40px;
+}
+
+h1 {
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 40px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.category-card {
+  background-color: white;
+  padding: 35px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px #00000015;
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px #00000025;
+}
+
+.category-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.category-card h2 {
+  color: #0f172a;
+}
+
+.category-card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.loading {
+  text-align: center;
+  padding: 70px;
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  margin: auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

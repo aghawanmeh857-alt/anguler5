@@ -1,0 +1,47 @@
+<div class="container">
+
+  <h1>Our Products</h1>
+
+  <div class="products-grid">
+
+    @for (product of products; track product.id) {
+
+      <div class="product-card">
+
+        @if (product.discount > 0) {
+          <span class="discount">
+            -{{ product.discount }}%
+          </span>
+        }
+
+        <img [src]="product.image"
+             [alt]="product.name">
+
+        <h2>{{ product.name }}</h2>
+
+        <p class="category">
+          {{ product.category }}
+        </p>
+
+        <p class="price">
+          ${{ product.price }}
+        </p>
+
+        @if (product.inStock) {
+          <p class="in-stock">In Stock</p>
+        } @else {
+          <p class="out-stock">Out of Stock</p>
+        }
+
+        <a class="details-btn"
+           [routerLink]="['/products', product.id]">
+          View Details
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
