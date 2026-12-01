@@ -81,3 +81,10 @@
 .not-found h1 {
   color: #dc2626;
 }
+
+.description {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}

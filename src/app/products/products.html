@@ -27,7 +27,7 @@
           ${{ product.price }}
         </p>
 
-        @if (product.inStock) {
+        @if (product.isAvailable) {
           <p class="in-stock">In Stock</p>
         } @else {
           <p class="out-stock">Out of Stock</p>
@@ -37,6 +37,11 @@
            [routerLink]="['/products', product.id]">
           View Details
         </a>
+
+        <button class="delete-btn"
+                (click)="deleteProduct(product.id)">
+          Delete
+        </button>
 
       </div>
 

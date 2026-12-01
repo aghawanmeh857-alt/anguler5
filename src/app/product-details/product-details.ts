@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { products } from '../products-data';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-product-details',
@@ -10,9 +11,11 @@ import { products } from '../products-data';
 })
 export class ProductDetails implements OnInit {
 
-  product: any;
+  productService = inject(ProductService);
 
-  constructor(private route: ActivatedRoute) {}
+  route = inject(ActivatedRoute);
+
+  product: Product | undefined;
 
   ngOnInit(): void {
 
@@ -20,7 +23,7 @@ export class ProductDetails implements OnInit {
 
       const id = Number(params.get('id'));
 
-      this.product = products.find(p => p.id === id);
+      this.product = this.productService.getProductById(id);
 
     });
 

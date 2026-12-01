@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-home',
@@ -6,6 +8,20 @@ import { Component } from '@angular/core';
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements OnInit {
+
+  productService = inject(ProductService);
+
+  featuredProducts: Product[] = [];
+  totalProducts = 0;
+  availableProducts = 0;
+
+  ngOnInit(): void {
+    this.productService.getProductsObservable().subscribe(products => {
+      this.featuredProducts = products.slice(0, 3);
+      this.totalProducts = this.productService.getProductCount();
+      this.availableProducts = products.filter(product => product.isAvailable).length;
+    });
+  }
 
 }

@@ -82,3 +82,18 @@ h1 {
 .details-btn:hover {
   background-color: #1d4ed8;
 }
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.delete-btn:hover {
+  background-color: #b02a37;
+}

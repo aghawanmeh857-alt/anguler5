@@ -25,6 +25,20 @@
 
   </section>
 
+  <section class="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title">ELECTROSHOP OVERVIEW</h2>
+    <dl>
+      <div>
+        <dt>Total Products</dt>
+        <dd>{{ totalProducts }}</dd>
+      </div>
+      <div>
+        <dt>Available Products</dt>
+        <dd>{{ availableProducts }}</dd>
+      </div>
+    </dl>
+  </section>
+
   <section class="offers">
 
     <h2>🔥 Special Offers</h2>
@@ -34,6 +48,40 @@
     <a routerLink="/products" class="btn">
       Shop Now
     </a>
+
+  </section>
+
+  <!-- Featured Products -->
+
+  <section class="featured">
+
+    <h2>Featured Products</h2>
+
+    <div class="featured-grid">
+
+      @for (product of featuredProducts; track product.id) {
+
+        <div class="featured-card">
+
+          <img [src]="product.image"
+               [alt]="product.name">
+
+          <h3>{{ product.name }}</h3>
+
+          <p class="featured-price">
+            ${{ product.price }}
+          </p>
+
+          <a class="btn"
+             [routerLink]="['/products', product.id]">
+            View Details
+          </a>
+
+        </div>
+
+      }
+
+    </div>
 
   </section>
 

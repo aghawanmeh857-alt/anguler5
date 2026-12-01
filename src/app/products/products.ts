@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { products } from '../products-data';
+import { Component, OnInit, inject } from '@angular/core';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-products',
@@ -7,8 +8,25 @@ import { products } from '../products-data';
   templateUrl: './products.html',
   styleUrl: './products.css'
 })
-export class Products {
+export class Products implements OnInit {
 
-  products = products;
+  productService = inject(ProductService);
+
+  products: Product[] = [];
+
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  private loadProducts(): void {
+    this.productService.getProductsObservable().subscribe(products => {
+      this.products = products;
+    });
+  }
+
+  deleteProduct(id: number): void {
+    this.productService.deleteProduct(id);
+    this.loadProducts();
+  }
 
 }
