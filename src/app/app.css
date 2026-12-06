@@ -12,9 +12,14 @@
   font-weight: bold;
 }
 
+.navbar, .nav-links {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .nav-links {
   display: flex;
-  gap: 25px;
+  gap: 8px;
 }
 
 .nav-links a {

@@ -1,25 +1,31 @@
-<div class="container">
-
+<section class="container">
   <h1>Product Categories</h1>
-
-  <div class="categories-grid">
-
-    @for (category of categories; track category.id) {
-
-      <div class="category-card">
-
-        <div class="category-icon">
-          {{ category.icon }}
-        </div>
-
-        <h2>{{ category.name }}</h2>
-
-        <p>{{ category.description }}</p>
-
-      </div>
-
+  <div class="filters" aria-label="Product categories" role="group">
+    @for (category of categories; track category.name) {
+      <button type="button" (click)="selected = category"
+              [ngClass]="{ selected: category === selected }"
+              [attr.aria-pressed]="category === selected">
+        {{ category.name | titlecase }} ({{ category.products.length }})
+      </button>
     }
-
   </div>
-
-</div>
+  <section aria-live="polite">
+    <h2>{{ selected.name | titlecase }}</h2>
+    @switch (selected.name) {
+      @case ('Gaming') { <p>Discover gaming products.</p> }
+      @case ('Accessories') { <p>Find accessories for your devices.</p> }
+      @case ('Home Appliances') { <p>Explore home appliances.</p> }
+      @default { <p>Explore our {{ selected.name | lowercase }} collection.</p> }
+    }
+    @if (selected.products.length === 0) {
+      <p>There are no products in this category yet.</p>
+    }
+    <ul>
+      @for (product of selected.products; track product.id) {
+        <li><a [routerLink]="['/products', product.id]">{{ product.name }}</a>
+          <span>{{ product.price | currency:'JOD':'code':'1.2-2' }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</section>

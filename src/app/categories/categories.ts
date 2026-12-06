@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ProductService } from '../services/product.service';
 
 @Component({
   selector: 'app-categories',
@@ -6,43 +7,16 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './categories.html',
   styleUrl: './categories.css'
 })
-export class Categories implements OnInit {
+export class Categories {
+  private readonly products = inject(ProductService).getProducts();
+  // Keep the original departments visible even when they have no products.
+  readonly categories = [...new Set([
+    ...this.products.map(product => product.category),
+    'Smartphones', 'Laptops', 'Accessories', 'TVs'
+  ])].map(name => ({
+    name,
+    products: this.products.filter(product => product.category === name)
+  }));
 
-  categories: any[] = [];
-
-  ngOnInit(): void {
-    this.loadCategories();
-  }
-
-  loadCategories(): void {
-
-    this.categories = [
-      {
-        id: 1,
-        name: 'Smartphones',
-        icon: '📱',
-        description: 'Latest smartphones and mobile devices'
-      },
-      {
-        id: 2,
-        name: 'Laptops',
-        icon: '💻',
-        description: 'Laptops for work, study and gaming'
-      },
-      {
-        id: 3,
-        name: 'Accessories',
-        icon: '🎧',
-        description: 'Headphones, keyboards and accessories'
-      },
-      {
-        id: 4,
-        name: 'TVs',
-        icon: '📺',
-        description: 'Smart TVs and entertainment devices'
-      }
-    ];
-
-  }
-
+  selected = this.categories[0];
 }

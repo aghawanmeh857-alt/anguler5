@@ -6,29 +6,35 @@
 
     @for (product of products; track product.id) {
 
-      <div class="product-card">
+      <div class="product-card"
+           [ngClass]="{ available: product.isAvailable, unavailable: !product.isAvailable, offer: product.discount > 0 }">
 
         @if (product.discount > 0) {
-          <span class="discount">
-            -{{ product.discount }}%
+          <span class="discount" [ngClass]="{ 'high-discount': product.discount >= 15 }">
+            Special offer · {{ product.discount / 100 | percent:'1.0-2' }} off
           </span>
         }
 
         <img [src]="product.image"
              [alt]="product.name">
 
-        <h2>{{ product.name }}</h2>
+        <h2>{{ product.name | uppercase }}</h2>
 
         <p class="category">
-          {{ product.category }}
+          {{ product.category | titlecase }}
         </p>
 
+        <p>{{ product.description | slice:0:90 }}{{ product.description.length > 90 ? '…' : '' }}</p>
+        <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
+        @if (product.discount > 0) {
+          <p>You save {{ product.price - productService.finalPrice(product) | number:'1.2-2' }} JOD</p>
+        }
         <p class="price">
-          ${{ product.price }}
+          {{ product.price | currency:'JOD':'code':'1.2-2' }}
         </p>
 
         @if (product.isAvailable) {
-          <p class="in-stock">In Stock</p>
+          <p class="in-stock">Available</p>
         } @else {
           <p class="out-stock">Out of Stock</p>
         }

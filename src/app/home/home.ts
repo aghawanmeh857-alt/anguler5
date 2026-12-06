@@ -14,11 +14,13 @@ export class Home implements OnInit {
 
   featuredProducts: Product[] = [];
   totalProducts = 0;
+  discountedProducts = 0;
   availableProducts = 0;
 
   ngOnInit(): void {
     this.productService.getProductsObservable().subscribe(products => {
-      this.featuredProducts = products.slice(0, 3);
+      this.featuredProducts = products;
+      this.discountedProducts = products.filter(product => product.discount > 0).length;
       this.totalProducts = this.productService.getProductCount();
       this.availableProducts = products.filter(product => product.isAvailable).length;
     });

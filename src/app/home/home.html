@@ -2,7 +2,7 @@
 
   <section class="hero">
 
-    <h1>⚡ Welcome to ElectroShop</h1>
+    <h1>{{ 'welcome to' | titlecase }} ElectroShop</h1>
 
     <p>Your favorite electronics store</p>
 
@@ -36,6 +36,10 @@
         <dt>Available Products</dt>
         <dd>{{ availableProducts }}</dd>
       </div>
+      <div>
+        <dt>Discounted Products</dt>
+        <dd>{{ discountedProducts }}</dd>
+      </div>
     </dl>
   </section>
 
@@ -43,10 +47,10 @@
 
     <h2>🔥 Special Offers</h2>
 
-    <p>Get up to 30% off on selected products!</p>
+    <p>Explore discounted products and compare final prices.</p>
 
-    <a routerLink="/products" class="btn">
-      Shop Now
+    <a routerLink="/special-offers" class="btn">
+      View Offers
     </a>
 
   </section>
@@ -59,8 +63,7 @@
 
     <div class="featured-grid">
 
-      @for (product of featuredProducts; track product.id) {
-
+      @for (product of featuredProducts | slice:0:4; track product.id) {
         <div class="featured-card">
 
           <img [src]="product.image"
@@ -69,8 +72,10 @@
           <h3>{{ product.name }}</h3>
 
           <p class="featured-price">
-            ${{ product.price }}
+            {{ product.price | currency:'JOD':'code':'1.2-2' }}
           </p>
+
+          <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
 
           <a class="btn"
              [routerLink]="['/products', product.id]">

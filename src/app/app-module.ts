@@ -10,8 +10,10 @@ import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
 import { FormsModule } from '@angular/forms';
 
+import { SpecialOffers } from './special-offers/special-offers';
+
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct],
+  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct, SpecialOffers],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],

@@ -10,7 +10,7 @@ h1 {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 25px;
 }
 
@@ -59,11 +59,16 @@ h1 {
   font-weight: bold;
 }
 
+.available { border-bottom: 3px solid #137547; }
+.unavailable { border-bottom: 3px solid #64748b; }
+.offer { outline: 1px solid #a8bce4; }
+.discount.high-discount { background-color: #9f1239; }
+
 .discount {
   position: absolute;
   top: 15px;
   right: 15px;
-  background-color: #ef4444;
+  background-color: #374c85;
   color: white;
   padding: 7px 12px;
   border-radius: 6px;

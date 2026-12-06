@@ -9,10 +9,15 @@
 
       <div class="information">
 
-        <h1>{{ product.name }}</h1>
+        <h1>{{ product.name | titlecase }}</h1>
 
+        <p>Product ID: {{ product.id }}</p>
         <p class="description">
-          {{ product.description }}
+          {{ product.description | slice:0:180 }}</p>
+        @if (product.description.length > 180) {
+          <details><summary>Read full description</summary>{{ product.description }}</details>
+        }
+        <p>Original price: {{ product.price | currency:'JOD':'code':'1.2-2' }}
         </p>
 
         <p class="category">
@@ -20,7 +25,7 @@
         </p>
 
         <p class="price">
-          ${{ product.price }}
+          Final price: {{ productService.finalPrice(product) | currency:'JOD':'code':'1.2-2' }}
         </p>
 
         @if (product.isAvailable) {
@@ -31,10 +36,10 @@
 
         @if (product.discount > 0) {
           <p class="discount">
-            Discount: {{ product.discount }}%
+            Discount: {{ product.discount / 100 | percent:'1.0-2' }} · You save {{ product.price - productService.finalPrice(product) | number:'1.2-2' }} JOD
           </p>
         } @else {
-          <p>No Discount Available</p>
+          <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
         }
 
         <a routerLink="/products" class="back-btn">

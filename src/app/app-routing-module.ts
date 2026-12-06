@@ -8,6 +8,8 @@ import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
 
+import { SpecialOffers } from './special-offers/special-offers';
+
 const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full' },
   { path: 'home', component: Home },
@@ -15,6 +17,7 @@ const routes: Routes = [
   { path: 'categories', component: Categories },
   { path: 'products/:id', component: ProductDetails },
   { path: 'add-product', component: AddProduct },
+  { path: 'special-offers', component: SpecialOffers },
   { path: '**', component: NotFound }
 ];
 
