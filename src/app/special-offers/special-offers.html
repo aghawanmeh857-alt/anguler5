@@ -1,18 +1,20 @@
 <section class="container">
   <h1>Special Offers</h1>
-  @if (offers.length === 0) {
-    <p>There are no special offers right now.</p>
-  }
+
+  <p *ngIf="offers.length === 0">There are no special offers right now.</p>
+
   <div class="products-grid">
-    @for (product of offers | slice:0:6; track product.id) {
-      <article class="product-card">
-        <img [src]="product.image" [alt]="product.name">
-        <h2>{{ product.name }}</h2>
-        <p class="discount">{{ product.discount / 100 | percent:'1.0-2' }} off</p>
-        <p>Original price: <s>{{ product.price | currency:'JOD':'code':'1.2-2' }}</s></p>
-        <p class="price">Final price: {{ productService.finalPrice(product) | currency:'JOD':'code':'1.2-2' }}</p>
-        <a class="details-btn" [routerLink]="['/products', product.id]">View Details</a>
-      </article>
-    }
+    <article *ngFor="let product of offers" class="product-card">
+      <img [src]="product.thumbnail" [alt]="product.title" />
+      <h2>{{ product.title }}</h2>
+      <p class="discount">{{ product.discountPercentage / 100 | percent: '1.0-2' }} off</p>
+      <p>
+        Original price: <s>{{ product.price | currency: 'JOD' : 'code' : '1.2-2' }}</s>
+      </p>
+      <p class="price">
+        Final price: {{ productService.finalPrice(product) | currency: 'JOD' : 'code' : '1.2-2' }}
+      </p>
+      <a class="details-btn" [routerLink]="['/products', product.id]">View Details</a>
+    </article>
   </div>
 </section>

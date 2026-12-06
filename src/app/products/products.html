@@ -1,58 +1,68 @@
 <div class="container">
-
   <h1>Our Products</h1>
 
+  <p *ngIf="loadError" role="alert">Could not load the products. Please refresh to try again.</p>
+
   <div class="products-grid">
+    <div
+      *ngFor="let product of products"
+      class="product-card"
+      [ngClass]="{
+        available: product.stock > 0,
+        unavailable: product.stock <= 0,
+        offer: product.discountPercentage > 0,
+      }"
+    >
+      <span
+        *ngIf="product.discountPercentage > 0"
+        class="discount"
+        [ngClass]="{ 'high-discount': product.discountPercentage >= 15 }"
+      >
+        Special offer · {{ product.discountPercentage / 100 | percent: '1.0-2' }} off
+      </span>
 
-    @for (product of products; track product.id) {
+      <img [src]="product.thumbnail" [alt]="product.title" />
 
-      <div class="product-card"
-           [ngClass]="{ available: product.isAvailable, unavailable: !product.isAvailable, offer: product.discount > 0 }">
+      <h2>{{ product.title | uppercase }}</h2>
 
-        @if (product.discount > 0) {
-          <span class="discount" [ngClass]="{ 'high-discount': product.discount >= 15 }">
-            Special offer · {{ product.discount / 100 | percent:'1.0-2' }} off
-          </span>
-        }
+      <p class="category">
+        {{ product.category | titlecase }}
+      </p>
 
-        <img [src]="product.image"
-             [alt]="product.name">
+      <p *ngIf="product.brand">Brand: {{ product.brand }}</p>
+      <p>Rating: {{ product.rating }} / 5</p>
+      <p>{{ product.description | slice: 0 : 90 }}{{ product.description.length > 90 ? '…' : '' }}</p>
+      <p>Discount: {{ product.discountPercentage / 100 | percent: '1.0-2' }}</p>
 
-        <h2>{{ product.name | uppercase }}</h2>
+      <p *ngIf="product.discountPercentage > 0">
+        You save {{ product.price - productService.finalPrice(product) | number: '1.2-2' }} JOD
+      </p>
 
-        <p class="category">
-          {{ product.category | titlecase }}
-        </p>
+      <p class="price">
+        {{ product.price | currency: 'JOD' : 'code' : '1.2-2' }}
+      </p>
 
-        <p>{{ product.description | slice:0:90 }}{{ product.description.length > 90 ? '…' : '' }}</p>
-        <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
-        @if (product.discount > 0) {
-          <p>You save {{ product.price - productService.finalPrice(product) | number:'1.2-2' }} JOD</p>
-        }
-        <p class="price">
-          {{ product.price | currency:'JOD':'code':'1.2-2' }}
-        </p>
+      <p *ngIf="product.stock > 0; else outOfStock" class="in-stock">Available</p>
+      <ng-template #outOfStock>
+        <p class="out-stock">Out of Stock</p>
+      </ng-template>
 
-        @if (product.isAvailable) {
-          <p class="in-stock">Available</p>
-        } @else {
-          <p class="out-stock">Out of Stock</p>
-        }
+      <a class="details-btn" [routerLink]="['/products', product.id]"> View Details </a>
 
-        <a class="details-btn"
-           [routerLink]="['/products', product.id]">
-          View Details
-        </a>
-
-        <button class="delete-btn"
-                (click)="deleteProduct(product.id)">
-          Delete
+      <ng-container *ngIf="!productService.isLocal(product.id)">
+        <button
+          type="button"
+          class="cart-button"
+          [disabled]="cart.sending || cart.quantity(product.id) >= product.stock"
+          (click)="cart.add(product)"
+        >
+          Add to cart
         </button>
-
-      </div>
-
-    }
-
+        <a *ngIf="cart.quantity(product.id)" routerLink="/cart" aria-live="polite"
+          >In cart ({{ cart.quantity(product.id) }})</a
+        >
+      </ng-container>
+      <button class="delete-btn" (click)="deleteProduct(product.id)">Delete</button>
+    </div>
   </div>
-
 </div>

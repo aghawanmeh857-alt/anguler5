@@ -1,28 +1,16 @@
 <div class="home-container">
-
   <section class="hero">
-
     <h1>{{ 'welcome to' | titlecase }} ElectroShop</h1>
 
     <p>Your favorite electronics store</p>
 
-    <p>
-      Discover the latest electronics, smartphones,
-      laptops and accessories at the best prices.
-    </p>
+    <p>Discover the latest electronics, smartphones, laptops and accessories at the best prices.</p>
 
     <div class="buttons">
+      <a routerLink="/products" class="btn"> Browse Products </a>
 
-      <a routerLink="/products" class="btn">
-        Browse Products
-      </a>
-
-      <a routerLink="/categories" class="btn secondary">
-        View Categories
-      </a>
-
+      <a routerLink="/categories" class="btn secondary"> View Categories </a>
     </div>
-
   </section>
 
   <section class="overview" aria-labelledby="overview-title">
@@ -44,50 +32,34 @@
   </section>
 
   <section class="offers">
-
     <h2>🔥 Special Offers</h2>
 
     <p>Explore discounted products and compare final prices.</p>
 
-    <a routerLink="/special-offers" class="btn">
-      View Offers
-    </a>
-
+    <a routerLink="/special-offers" class="btn"> View Offers </a>
   </section>
 
   <!-- Featured Products -->
 
   <section class="featured">
-
     <h2>Featured Products</h2>
 
+    <p *ngIf="loadError" role="alert">Could not load the products. Please refresh to try again.</p>
+
     <div class="featured-grid">
+      <div *ngFor="let product of featuredProducts | slice: 0 : 4" class="featured-card">
+        <img [src]="product.thumbnail" [alt]="product.title" />
 
-      @for (product of featuredProducts | slice:0:4; track product.id) {
-        <div class="featured-card">
+        <h3>{{ product.title }}</h3>
 
-          <img [src]="product.image"
-               [alt]="product.name">
+        <p class="featured-price">
+          {{ product.price | currency: 'JOD' : 'code' : '1.2-2' }}
+        </p>
 
-          <h3>{{ product.name }}</h3>
+        <p>Discount: {{ product.discountPercentage / 100 | percent: '1.0-2' }}</p>
 
-          <p class="featured-price">
-            {{ product.price | currency:'JOD':'code':'1.2-2' }}
-          </p>
-
-          <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
-
-          <a class="btn"
-             [routerLink]="['/products', product.id]">
-            View Details
-          </a>
-
-        </div>
-
-      }
-
+        <a class="btn" [routerLink]="['/products', product.id]"> View Details </a>
+      </div>
     </div>
-
   </section>
-
 </div>

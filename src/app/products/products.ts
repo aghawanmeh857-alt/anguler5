@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CartService } from '../services/cart.service';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -10,7 +11,13 @@ import { Product } from '../models/product.model';
 })
 export class Products implements OnInit {
 
-  productService = inject(ProductService);
+  loadError = false;
+
+  constructor(
+    public productService: ProductService,
+    public cart: CartService,
+    private changeDetector: ChangeDetectorRef
+  ) {}
 
   products: Product[] = [];
 
@@ -19,8 +26,15 @@ export class Products implements OnInit {
   }
 
   private loadProducts(): void {
-    this.productService.getProductsObservable().subscribe(products => {
-      this.products = products;
+    this.productService.getProductsObservable().subscribe({
+      next: products => {
+        this.products = products;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.loadError = true;
+        this.changeDetector.markForCheck();
+      }
     });
   }
 

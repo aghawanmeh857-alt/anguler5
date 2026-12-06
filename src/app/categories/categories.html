@@ -1,31 +1,36 @@
 <section class="container">
   <h1>Product Categories</h1>
   <div class="filters" aria-label="Product categories" role="group">
-    @for (category of categories; track category.name) {
-      <button type="button" (click)="selected = category"
-              [ngClass]="{ selected: category === selected }"
-              [attr.aria-pressed]="category === selected">
-        {{ category.name | titlecase }} ({{ category.products.length }})
-      </button>
-    }
+    <button
+      *ngFor="let category of categories"
+      type="button"
+      (click)="select(category)"
+      [ngClass]="{ selected: category === selected }"
+      [attr.aria-pressed]="category === selected"
+    >
+      {{ category.name | titlecase }} ({{ category.count }})
+    </button>
   </div>
   <section aria-live="polite">
     <h2>{{ selected.name | titlecase }}</h2>
-    @switch (selected.name) {
-      @case ('Gaming') { <p>Discover gaming products.</p> }
-      @case ('Accessories') { <p>Find accessories for your devices.</p> }
-      @case ('Home Appliances') { <p>Explore home appliances.</p> }
-      @default { <p>Explore our {{ selected.name | lowercase }} collection.</p> }
-    }
-    @if (selected.products.length === 0) {
-      <p>There are no products in this category yet.</p>
-    }
-    <ul>
-      @for (product of selected.products; track product.id) {
-        <li><a [routerLink]="['/products', product.id]">{{ product.name }}</a>
-          <span>{{ product.price | currency:'JOD':'code':'1.2-2' }}</span>
+    <ng-container [ngSwitch]="selected.name">
+      <p *ngSwitchCase="'Gaming'">Discover gaming products.</p>
+      <p *ngSwitchCase="'Accessories'">Find accessories for your devices.</p>
+      <p *ngSwitchCase="'Home Appliances'">Explore home appliances.</p>
+      <p *ngSwitchDefault>Explore our {{ selected.name | lowercase }} collection.</p>
+    </ng-container>
+    <ng-container *ngIf="results | async as products; else waitingForResults">
+      <p *ngIf="products.length === 0">There are no products in this category yet.</p>
+
+      <ul>
+        <li *ngFor="let product of products">
+          <a [routerLink]="['/products', product.id]">{{ product.title }}</a>
+          <span>{{ product.price | currency: 'JOD' : 'code' : '1.2-2' }}</span>
         </li>
-      }
-    </ul>
+      </ul>
+    </ng-container>
+    <ng-template #waitingForResults>
+      <p>Waiting for category results. <button (click)="select(selected)">Retry</button></p>
+    </ng-template>
   </section>
 </section>

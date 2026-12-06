@@ -1,69 +1,76 @@
 <div class="container">
-
-  @if (product) {
-
-    <div class="details-card">
-
-      <img [src]="product.image"
-           [alt]="product.name">
+  <ng-container *ngIf="!loading; else loadingProduct">
+    <div *ngIf="product; else missingProduct" class="details-card">
+      <img [src]="product.thumbnail" [alt]="product.title" />
 
       <div class="information">
+        <h1>{{ product.title | titlecase }}</h1>
 
-        <h1>{{ product.name | titlecase }}</h1>
+        <p *ngIf="product.brand">Brand: {{ product.brand }}</p>
+        <p>Rating: {{ product.rating }} / 5</p>
+        <p *ngIf="product.sku">SKU: {{ product.sku }}</p>
+        <p *ngIf="product.weight != null">Weight: {{ product.weight }}</p>
 
+        <p *ngIf="product.dimensions as size">
+          Dimensions (W × H × D): {{ size.width }} × {{ size.height }} × {{ size.depth }}
+        </p>
+
+        <p>Stock quantity: {{ product.stock }}</p>
         <p>Product ID: {{ product.id }}</p>
         <p class="description">
-          {{ product.description | slice:0:180 }}</p>
-        @if (product.description.length > 180) {
-          <details><summary>Read full description</summary>{{ product.description }}</details>
-        }
-        <p>Original price: {{ product.price | currency:'JOD':'code':'1.2-2' }}
+          {{ product.description | slice: 0 : 180 }}
         </p>
 
-        <p class="category">
-          Category: {{ product.category }}
-        </p>
+        <details *ngIf="product.description.length > 180">
+          <summary>Read full description</summary>
+          {{ product.description }}
+        </details>
+
+        <p>Original price: {{ product.price | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+
+        <p class="category">Category: {{ product.category }}</p>
 
         <p class="price">
-          Final price: {{ productService.finalPrice(product) | currency:'JOD':'code':'1.2-2' }}
+          Final price: {{ productService.finalPrice(product) | currency: 'JOD' : 'code' : '1.2-2' }}
         </p>
 
-        @if (product.isAvailable) {
-          <p class="in-stock">In Stock</p>
-        } @else {
+        <p *ngIf="product.stock > 0; else outOfStock" class="in-stock">In Stock</p>
+        <ng-template #outOfStock>
           <p class="out-stock">Out of Stock</p>
-        }
+        </ng-template>
 
-        @if (product.discount > 0) {
-          <p class="discount">
-            Discount: {{ product.discount / 100 | percent:'1.0-2' }} · You save {{ product.price - productService.finalPrice(product) | number:'1.2-2' }} JOD
-          </p>
-        } @else {
-          <p>Discount: {{ product.discount / 100 | percent:'1.0-2' }}</p>
-        }
+        <p *ngIf="product.discountPercentage > 0; else noDiscount" class="discount">
+          Discount: {{ product.discountPercentage / 100 | percent: '1.0-2' }} · You save
+          {{ product.price - productService.finalPrice(product) | number: '1.2-2' }} JOD
+        </p>
+        <ng-template #noDiscount>
+          <p>Discount: {{ product.discountPercentage / 100 | percent: '1.0-2' }}</p>
+        </ng-template>
 
-        <a routerLink="/products" class="back-btn">
-          Back to Products
-        </a>
-
+        <ng-container *ngIf="!productService.isLocal(product.id)">
+          <button
+            type="button"
+            class="cart-button"
+            [disabled]="cart.sending || cart.quantity(product.id) >= product.stock"
+            (click)="cart.add(product)"
+          >
+            Add to cart
+          </button>
+          <a *ngIf="cart.quantity(product.id)" routerLink="/cart" aria-live="polite"
+            >In cart ({{ cart.quantity(product.id) }})</a
+          >
+        </ng-container>
+        <a routerLink="/products" class="back-btn"> Back to Products </a>
       </div>
-
     </div>
 
-  } @else {
+    <ng-template #missingProduct>
+      <div class="not-found">
+        <h1>{{ failed ? 'Could not load this product' : 'Product Not Found' }}</h1>
 
-    <div class="not-found">
-
-      <h1>Product Not Found</h1>
-
-      <p>The requested product does not exist.</p>
-
-      <a routerLink="/products" class="back-btn">
-        Back to Products
-      </a>
-
-    </div>
-
-  }
-
+        <a routerLink="/products" class="back-btn"> Back to Products </a>
+      </div>
+    </ng-template>
+  </ng-container>
+  <ng-template #loadingProduct> <p>Loading product…</p> </ng-template>
 </div>

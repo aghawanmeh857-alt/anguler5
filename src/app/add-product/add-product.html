@@ -8,7 +8,7 @@
     <input
       type="text"
       name="name"
-      [(ngModel)]="product.name"
+      [(ngModel)]="product.title"
       required>
 
     <label>Description</label>
@@ -37,14 +37,14 @@
     <input
       type="url"
       name="image"
-      [(ngModel)]="product.image"
+      [(ngModel)]="product.thumbnail"
       required>
 
     <label>Discount (%)</label>
     <input
       type="number"
       name="discount"
-      [(ngModel)]="product.discount"
+      [(ngModel)]="product.discountPercentage"
       min="0"
       max="100"
       required>
@@ -54,7 +54,8 @@
       <input
         type="checkbox"
         name="isAvailable"
-        [(ngModel)]="product.isAvailable">
+        [ngModel]="product.stock > 0"
+        (ngModelChange)="product.stock = $event ? 1 : 0">
 
       <label>Product is Available</label>
 

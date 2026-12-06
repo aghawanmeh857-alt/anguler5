@@ -1,0 +1,21 @@
+<main class="panel">
+  <ng-container *ngIf="cart.lastOrder as receipt; else noOrder">
+    <h1>Order submitted successfully</h1>
+    <p>
+      Order ID: <strong>{{ receipt.id }}</strong>
+    </p>
+    <h2>Delivery details</h2>
+    <p>{{ receipt.customer.name }}</p>
+    <p class="address">{{ receipt.customer.address }}</p>
+    <h2>Ordered products</h2>
+    <ul>
+      <li *ngFor="let item of receipt.items">{{ item.product.title }} × {{ item.quantity }}</li>
+    </ul>
+    <p class="total">Total: {{ receipt.total | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+  </ng-container>
+  <ng-template #noOrder>
+    <h1>Order confirmation</h1>
+    <p>No order has been submitted in this session.</p>
+  </ng-template>
+  <a routerLink="/products">Continue shopping</a>
+</main>

@@ -1,4 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { CartService } from './services/cart.service';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,5 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('ElectroShop');
+  constructor(public cart: CartService) {}
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
@@ -11,24 +11,25 @@ import { Product } from '../models/product.model';
 })
 export class AddProduct {
 
-  productService = inject(ProductService);
-
-  router = inject(Router);
+  constructor(private productService: ProductService, private router: Router) {}
 
   product: Product = {
     id: 0,
-    name: '',
+    title: '',
     description: '',
     price: 0,
     category: '',
-    image: '',
-    isAvailable: true,
-    discount: 0
+    images: [],
+    rating: 0,
+    thumbnail: '',
+    stock: 1,
+    discountPercentage: 0
   };
 
   addProduct(): void {
 
     this.product.id = Date.now();
+    this.product.images = [this.product.thumbnail];
 
     this.productService.addProduct(this.product);
 

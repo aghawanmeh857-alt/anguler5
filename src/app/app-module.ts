@@ -9,13 +9,16 @@ import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
 import { FormsModule } from '@angular/forms';
-
+import { provideHttpClient } from '@angular/common/http';
+import { Cart } from './shopping/cart';
+import { Checkout } from './shopping/checkout';
+import { OrderConfirmation } from './shopping/order-confirmation';
 import { SpecialOffers } from './special-offers/special-offers';
 
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct, SpecialOffers],
+  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct, SpecialOffers, Cart, Checkout, OrderConfirmation],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
-  providers: [provideBrowserGlobalErrorListeners()],
+  providers: [provideBrowserGlobalErrorListeners() , provideHttpClient()],
   bootstrap: [App],
 
   

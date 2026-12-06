@@ -1,0 +1,37 @@
+<main class="panel">
+  <h1>Shopping Cart</h1>
+
+  <article *ngFor="let item of cart.items">
+    <h2>{{ item.product.title }}</h2>
+    <p>Unit price: {{ cart.unitPrice(item.product) | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+    <div class="actions">
+      <button
+        [attr.aria-label]="'Decrease quantity of ' + item.product.title"
+        [disabled]="cart.sending || item.quantity <= 1"
+        (click)="cart.setQuantity(item.product, item.quantity - 1)"
+      >
+        −
+      </button>
+      <span aria-live="polite">Quantity: {{ item.quantity }}</span>
+      <button
+        [attr.aria-label]="'Increase quantity of ' + item.product.title"
+        [disabled]="cart.sending || item.quantity >= item.product.stock"
+        (click)="cart.add(item.product)"
+      >
+        +
+      </button>
+      <button class="secondary" [disabled]="cart.sending" (click)="cart.remove(item.product.id)">
+        Remove
+      </button>
+    </div>
+    <p>Subtotal: {{ cart.subtotal(item) | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+  </article>
+
+  <p *ngIf="cart.items.length === 0">Your cart is empty.</p>
+
+  <ng-container *ngIf="cart.items.length">
+    <p class="total">Grand total: {{ cart.total() | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+    <a class="primary" routerLink="/checkout">Checkout</a>
+  </ng-container>
+  <a routerLink="/products">Continue shopping</a>
+</main>

@@ -1,0 +1,62 @@
+<main class="panel">
+  <h1>Checkout</h1>
+  <ng-container *ngIf="cart.items.length; else emptyCart">
+    <h2>Your order</h2>
+    <ul>
+      <li *ngFor="let item of cart.items">
+        {{ item.product.title }} × {{ item.quantity }} —
+        {{ cart.subtotal(item) | currency: 'JOD' : 'code' : '1.2-2' }}
+      </li>
+    </ul>
+    <p class="total">Total: {{ cart.total() | currency: 'JOD' : 'code' : '1.2-2' }}</p>
+    <form #form="ngForm" ngNativeValidate (ngSubmit)="submit(form.valid)">
+      <fieldset [disabled]="cart.sending">
+        <legend>Delivery details</legend>
+        <label
+          >Full name<input
+            name="name"
+            autocomplete="name"
+            required
+            pattern=".*\S.*"
+            [(ngModel)]="customer.name"
+        /></label>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            email
+            [(ngModel)]="customer.email"
+        /></label>
+        <label
+          >Phone number<input
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            pattern=".*[0-9].*"
+            [(ngModel)]="customer.phone"
+        /></label>
+        <label
+          >Delivery address<textarea
+            name="address"
+            autocomplete="street-address"
+            required
+            [(ngModel)]="customer.address"
+          ></textarea>
+        </label>
+        <p>This demo sends your order to DummyJSON. Use sample contact details.</p>
+        <button type="submit" [disabled]="!customer.address.trim()">
+          {{ cart.sending ? 'Submitting…' : 'Confirm order' }}
+        </button>
+      </fieldset>
+      <p *ngIf="error" role="alert">{{ error }}</p>
+    </form>
+    <a routerLink="/cart">Back to cart</a>
+  </ng-container>
+  <ng-template #emptyCart>
+    <p>Your cart is empty.</p>
+    <a routerLink="/products">Browse products</a>
+  </ng-template>
+</main>
