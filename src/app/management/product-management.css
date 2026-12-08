@@ -1,0 +1,15 @@
+main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 48px); color: #0f172a; }
+.scroll { overflow-x: auto; }
+table, fieldset { background: white; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid #dbe2ea; text-align: left; }
+thead { background: #e2e8f0; }
+img { object-fit: contain; }
+fieldset { display: grid; gap: 16px; padding: 24px; max-width: 640px; border: 1px solid #cbd5e1; }
+label { display: grid; gap: 6px; }
+input, textarea { padding: 10px; border: 1px solid #64748b; border-radius: 5px; font: inherit; }
+textarea { min-height: 72px; }
+button { margin: 3px; min-height: 44px; padding: 8px 12px; background: #1d4ed8; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+.delete { background: #991b1b; }
+button:disabled { opacity: .6; cursor: default; }
+[role=alert] { color: #991b1b; }

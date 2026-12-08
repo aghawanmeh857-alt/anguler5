@@ -1,0 +1,39 @@
+<main>
+  <h1>Product Management</h1>
+  <p role="status">{{ busy() ? 'Loading…' : message() }}</p>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (draft(); as product) {
+    <h2>Update Product #{{ product.id }}</h2>
+    <form #editor="ngForm" (ngSubmit)="save(editor)">
+      <fieldset [disabled]="busy()">
+        <label>Product Name<input name="title" [(ngModel)]="product.title" required></label>
+        <label>Description<textarea name="description" [(ngModel)]="product.description" required></textarea></label>
+        <label>Price<input name="price" [(ngModel)]="product.price" type="number" min="0" step="any" required></label>
+        <label>Brand<input name="brand" [(ngModel)]="product.brand" ></label>
+        <label>Category<input name="category" [(ngModel)]="product.category" required></label>
+        <label>Stock Quantity<input name="stock" [(ngModel)]="product.stock" type="number" min="0" step="1" required></label>
+        <label>Discount Percentage<input name="discountPercentage" [(ngModel)]="product.discountPercentage" type="number" min="0" max="100" step="any" required></label>
+        <label>Product Image URL<input name="thumbnail" [(ngModel)]="product.thumbnail" type="url" required></label>
+        <div><button type="submit" [disabled]="editor.invalid || product.stock % 1 !== 0">Update Product</button>
+        <button type="button" (click)="draft.set(null); error.set('')">Cancel</button></div>
+      </fieldset>
+    </form>
+  } @else if (loaded()) {
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Image</th><th>ID</th><th>Product Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock Quantity</th><th>Actions</th></tr></thead>
+        <tbody>
+          @for (p of products(); track p.id) {
+            <tr>
+              <td><img [src]="p.thumbnail" alt="" width="52" height="52" loading="lazy"></td>
+              <td>{{ p.id }}</td><th scope="row">{{ p.title }}</th><td>{{ p.brand || '—' }}</td>
+              <td>{{ p.category }}</td><td>{{ p.price | currency }}</td><td>{{ p.stock }}</td>
+              <td><button [disabled]="busy()" (click)="edit(p)">Edit Product</button>
+              <button class="delete" [disabled]="busy()" (click)="remove(p)">Delete Product</button></td>
+            </tr>
+          } @empty { <tr><td colspan="8">No products available.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+  } @else if (error()) { <button (click)="load()">Retry</button> }
+</main>

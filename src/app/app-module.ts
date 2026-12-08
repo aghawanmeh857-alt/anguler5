@@ -14,9 +14,10 @@ import { Cart } from './shopping/cart';
 import { Checkout } from './shopping/checkout';
 import { OrderConfirmation } from './shopping/order-confirmation';
 import { SpecialOffers } from './special-offers/special-offers';
+import { ProductManagement } from './management/product-management';
 
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct, SpecialOffers, Cart, Checkout, OrderConfirmation],
+  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct, SpecialOffers, Cart, Checkout, OrderConfirmation, ProductManagement],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners() , provideHttpClient()],
   bootstrap: [App],

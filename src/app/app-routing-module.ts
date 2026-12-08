@@ -30,7 +30,10 @@ class CatalogResolver implements Resolve<Product[]> {
   }
 }
 
+import { ProductManagement } from './management/product-management';
+
 const routes: Routes = [
+  { path: 'product-management', component: ProductManagement },
   { path: '', component: Home, pathMatch: 'full' },
   { path: 'home', component: Home },
   { path: 'products', component: Products },
